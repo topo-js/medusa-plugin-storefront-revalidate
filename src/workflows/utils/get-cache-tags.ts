@@ -247,9 +247,11 @@ async function resolve(
 }
 
 // The storefront cache tags that the given tags and changed records affect.
+// No input, no tags: Medusa reruns a queued retry without it when the workflow's
+// stored execution is gone (e.g. the database was restored but not Redis).
 export async function getCacheTags(
   query: CacheTagsQuery,
-  { tags = [], references = [] }: RevalidateStorefrontWorkflowInput,
+  { tags = [], references = [] }: RevalidateStorefrontWorkflowInput = {},
 ): Promise<string[]> {
   const all = [...tags];
   const productIds: string[] = [];

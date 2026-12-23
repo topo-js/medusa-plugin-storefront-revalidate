@@ -37,6 +37,12 @@ describe("getCacheTags", () => {
     ).resolves.toEqual(["brands", "blog"]);
   });
 
+  it("returns no tags without input", async () => {
+    const { query } = fakeQuery({});
+
+    await expect(getCacheTags(query, undefined)).resolves.toEqual([]);
+  });
+
   it("tags changed products by id and handle, plus the listings", async () => {
     const { query, calls } = fakeQuery({ product: products });
 
