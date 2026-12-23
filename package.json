@@ -1,6 +1,6 @@
 {
   "name": "@topo-js/medusa-plugin-storefront-revalidate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keeps a Next.js (or any) storefront's cache fresh from Medusa 2: sends signed webhooks with only the cache tags a product, price, stock, category, collection, product type, product tag, region or translation change affects, plus a ready-made route handler.",
   "license": "MIT",
   "author": "TOPO",
